@@ -1,0 +1,12 @@
+{
+  "name": "firestore-setup",
+  "version": "1.0.0",
+  "description": "Setup script for Firestore collections",
+  "main": "setup-firestore-data.js",
+  "scripts": {
+    "setup-db": "node setup-firestore-data.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}

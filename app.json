@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "EvEi - Event Management",
+    "slug": "evei-mobile-fresh",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#007AFF",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "backgroundColor": "#007AFF"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

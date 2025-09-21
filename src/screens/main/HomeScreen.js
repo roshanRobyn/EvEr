@@ -17,6 +17,7 @@ import EventCard from '../../components/EventCard';
 import LoadingState from '../../components/LoadingState';
 import GradientBackground from '../../components/GradientBackground';
 import EnhancedButton from '../../components/EnhancedButton';
+import TabScreenWrapper from '../../components/TabScreenWrapper';
 
 const HomeScreen = ({ navigation }) => {
   const { events, loading, refreshEvents } = useEvents();
@@ -107,25 +108,27 @@ const HomeScreen = ({ navigation }) => {
 
   return (
     <GradientBackground>
-      <SafeAreaView style={[styles.container, { backgroundColor: 'transparent' }]} edges={['top']}>
-        <FlatList
-          data={events}
-          renderItem={renderEventCard}
-          keyExtractor={(item) => item.id}
-          ListHeaderComponent={renderHeader}
-          ListEmptyComponent={renderEmptyState}
-          refreshControl={
-            <RefreshControl 
-              refreshing={refreshing} 
-              onRefresh={onRefresh}
-              colors={[isDarkMode ? theme.accent : '#007AFF']}
-              tintColor={isDarkMode ? theme.accent : '#007AFF'}
-            />
-          }
-          contentContainerStyle={events.length === 0 ? styles.emptyContentContainer : styles.contentContainer}
-          showsVerticalScrollIndicator={false}
-        />
-      </SafeAreaView>
+      <TabScreenWrapper>
+        <SafeAreaView style={[styles.container, { backgroundColor: 'transparent' }]} edges={['top']}>
+          <FlatList
+            data={events}
+            renderItem={renderEventCard}
+            keyExtractor={(item) => item.id}
+            ListHeaderComponent={renderHeader}
+            ListEmptyComponent={renderEmptyState}
+            refreshControl={
+              <RefreshControl 
+                refreshing={refreshing} 
+                onRefresh={onRefresh}
+                colors={[isDarkMode ? theme.accent : '#007AFF']}
+                tintColor={isDarkMode ? theme.accent : '#007AFF'}
+              />
+            }
+            contentContainerStyle={events.length === 0 ? styles.emptyContentContainer : styles.contentContainer}
+            showsVerticalScrollIndicator={false}
+          />
+        </SafeAreaView>
+      </TabScreenWrapper>
     </GradientBackground>
   );
 };

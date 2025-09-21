@@ -16,6 +16,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import EventCard from '../../components/EventCard';
 import GradientBackground from '../../components/GradientBackground';
 import AnimatedCard from '../../components/AnimatedCard';
+import TabScreenWrapper from '../../components/TabScreenWrapper';
 import { colors, typography, spacing } from '../../styles/theme';
 
 const ExploreScreen = ({ navigation }) => {
@@ -220,7 +221,8 @@ const ExploreScreen = ({ navigation }) => {
 
   return (
     <GradientBackground>
-      <SafeAreaView style={[styles.container, { backgroundColor: 'transparent' }]} edges={['top']}>
+      <TabScreenWrapper>
+        <SafeAreaView style={[styles.container, { backgroundColor: 'transparent' }]} edges={['top']}>
         {/* Search Header */}
         <AnimatedCard style={[styles.searchHeader, { backgroundColor: theme.cardBackgroundGlass }]}>
           <View style={[styles.searchContainer, { 
@@ -298,6 +300,7 @@ const ExploreScreen = ({ navigation }) => {
 
         <FilterModal />
       </SafeAreaView>
+      </TabScreenWrapper>
     </GradientBackground>
   );
 };

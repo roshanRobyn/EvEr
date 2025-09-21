@@ -16,6 +16,7 @@ import { useEvents } from '../../contexts/EventsContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import GradientBackground from '../../components/GradientBackground';
 import AnimatedCard from '../../components/AnimatedCard';
+import TabScreenWrapper from '../../components/TabScreenWrapper';
 import QRCodeScanner from '../../components/QRCodeScanner';
 import { colors, typography, spacing } from '../../styles/theme';
 

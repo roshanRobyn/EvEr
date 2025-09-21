@@ -13,7 +13,6 @@ import LoadingScreen from '../components/LoadingScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
-import LoginInfoScreen from '../screens/LoginInfoScreen';
 
 // Stack Screens
 import EventDetailsScreen from '../screens/EventDetailsScreen';
@@ -178,13 +177,6 @@ const AppNavigator = () => {
           ) : (
             // Authentication screens
             <>
-              <Stack.Screen 
-                name="LoginInfo" 
-                component={LoginInfoScreen}
-                options={{
-                  cardStyleInterpolator: CardStyleInterpolators.forFadeFromBottomAndroid,
-                }}
-              />
               <Stack.Screen 
                 name="Welcome" 
                 component={WelcomeScreen}

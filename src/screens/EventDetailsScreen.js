@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -21,10 +21,10 @@ import { colors, typography, spacing } from '../styles/theme';
 
 const EventDetailsScreen = ({ route, navigation }) => {
   const { event: passedEvent, eventId } = route.params || {};
-  const { user, userProfile } = useAuth();
+  const { user } = useAuth();
   const { getEventById, registerForEvent, unregisterFromEvent, checkRegistrationStatus } = useEvents();
   const { theme } = useTheme();
-  
+
   const [event, setEvent] = useState(passedEvent || null);
   const [loading, setLoading] = useState(!passedEvent);
   const [registering, setRegistering] = useState(false);
@@ -41,11 +41,11 @@ const EventDetailsScreen = ({ route, navigation }) => {
   const loadEventDetails = async () => {
     try {
       setLoading(true);
-      
+
       // Load event details
       const eventData = await getEventById(eventId);
       setEvent(eventData);
-      
+
       // Check registration status
       if (user) {
         const registrationStatus = await checkRegistrationStatus(eventId, user.uid);
@@ -79,7 +79,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
     // Get the correct event ID
     const currentEventId = eventId || event?.id;
     console.log('🎯 Registration attempt:', { eventId, eventObjectId: event?.id, currentEventId });
-    
+
     if (!currentEventId) {
       console.error('❌ No event ID found');
       Alert.alert('Error', 'Event ID not found');
@@ -88,7 +88,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
 
     try {
       setRegistering(true);
-      
+
       if (isRegistered) {
         console.log('🔄 Unregistering from event:', currentEventId);
         await unregisterFromEvent(currentEventId, user.uid);
@@ -100,7 +100,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
         setIsRegistered(true);
         Alert.alert('Success', 'You have been registered for this event!');
       }
-      
+
       // Refresh event data to update registration count
       if (eventId) {
         loadEventDetails();
@@ -110,7 +110,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
       }
     } catch (error) {
       console.error('❌ Registration error:', error);
-      
+
       // Handle specific error cases
       if (error.message === 'Already registered for this event') {
         Alert.alert('Already Registered', 'You are already registered for this event.');
@@ -132,7 +132,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
         message: `Check out this event: ${event.title || event.event_name || 'Event'}\n\nDate: ${event.date ? formatDate(event.date) : 'Date TBD'}\nVenue: ${event.venue || 'Venue TBD'}\n\nDescription: ${event.description || 'No description available'}`,
         title: event.title || event.event_name || 'Event',
       };
-      
+
       await Share.share(shareContent);
     } catch (error) {
       console.error('Error sharing event:', error);
@@ -148,7 +148,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
 
   const formatDate = (timestamp) => {
     if (!timestamp) return 'Date not available';
-    
+
     let date;
     if (timestamp.seconds) {
       // Firestore timestamp
@@ -162,7 +162,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
     } else {
       return 'Date not available';
     }
-    
+
     return date.toLocaleDateString('en-US', {
       weekday: 'long',
       year: 'numeric',
@@ -185,7 +185,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
 
   const isEventPast = () => {
     if (!event || !event.date) return false;
-    
+
     let eventDate;
     if (event.date.seconds) {
       // Firestore timestamp
@@ -199,7 +199,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
     } else {
       return false;
     }
-    
+
     return eventDate < new Date();
   };
 
@@ -257,9 +257,9 @@ const EventDetailsScreen = ({ route, navigation }) => {
               <View style={styles.titleContainer}>
                 <Text style={[styles.title, { color: theme.textPrimary }]}>{event.title || event.event_name || 'Event Title'}</Text>
                 <View style={styles.categoryContainer}>
-                  <Text style={[styles.categoryText, { 
-                    color: theme.accent, 
-                    backgroundColor: theme.purpleLight 
+                  <Text style={[styles.categoryText, {
+                    color: theme.accent,
+                    backgroundColor: theme.purpleLight
                   }]}>{event.category || event.type_of_event || 'General'}</Text>
                 </View>
               </View>
@@ -291,7 +291,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
           {/* Event Info Cards */}
           <View style={styles.infoSection}>
             {/* Date & Time */}
-            <AnimatedCard style={styles.infoCard}>
+            <AnimatedCard delay={100} style={styles.infoCard}>
               <Ionicons name="calendar-outline" size={24} color={theme.accent} />
               <View style={styles.infoContent}>
                 <Text style={[styles.infoTitle, { color: theme.textSecondary }]}>Date & Time</Text>
@@ -301,7 +301,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
             </AnimatedCard>
 
             {/* Location */}
-            <AnimatedCard style={styles.infoCard}>
+            <AnimatedCard delay={200} style={styles.infoCard}>
               <Ionicons name="location-outline" size={24} color={theme.accent} />
               <View style={styles.infoContent}>
                 <Text style={[styles.infoTitle, { color: theme.textSecondary }]}>Location</Text>
@@ -310,7 +310,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
             </AnimatedCard>
 
             {/* Organizer */}
-            <AnimatedCard onPress={handleContactOrganizer} style={styles.infoCard}>
+            <AnimatedCard delay={300} onPress={handleContactOrganizer} style={styles.infoCard}>
               <Ionicons name="person-outline" size={24} color={theme.accent} />
               <View style={styles.infoContent}>
                 <Text style={[styles.infoTitle, { color: theme.textSecondary }]}>Organizer</Text>
@@ -324,7 +324,7 @@ const EventDetailsScreen = ({ route, navigation }) => {
 
             {/* Capacity */}
             {event.capacity && (
-              <AnimatedCard style={styles.infoCard}>
+              <AnimatedCard delay={400} style={styles.infoCard}>
                 <Ionicons name="people-outline" size={24} color={theme.accent} />
                 <View style={styles.infoContent}>
                   <Text style={[styles.infoTitle, { color: theme.textSecondary }]}>Capacity</Text>
@@ -337,36 +337,36 @@ const EventDetailsScreen = ({ route, navigation }) => {
           </View>
 
           {/* Description */}
-          <AnimatedCard style={styles.descriptionSection}>
+          <AnimatedCard delay={500} style={styles.descriptionSection}>
             <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>About This Event</Text>
             <Text style={[styles.description, { color: theme.textPrimary }]}>{event.description || 'No description available'}</Text>
           </AnimatedCard>
 
           {/* Tags */}
           {event.tags && event.tags.length > 0 && (
-            <View style={styles.tagsSection}>
-              <Text style={styles.sectionTitle}>Tags</Text>
+            <AnimatedCard delay={600} style={styles.tagsSection}>
+              <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Tags</Text>
               <View style={styles.tagsContainer}>
                 {event.tags.map((tag, index) => (
-                  <View key={index} style={styles.tag}>
-                    <Text style={styles.tagText}>#{tag}</Text>
+                  <View key={index} style={[styles.tag, { backgroundColor: theme.purpleLight }]}>
+                    <Text style={[styles.tagText, { color: theme.accent }]}>#{tag}</Text>
                   </View>
                 ))}
               </View>
-            </View>
+            </AnimatedCard>
           )}
 
           {/* Requirements */}
           {event.requirements && event.requirements.length > 0 && (
-            <View style={styles.requirementsSection}>
-              <Text style={styles.sectionTitle}>Requirements</Text>
+            <AnimatedCard delay={700} style={styles.requirementsSection}>
+              <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Requirements</Text>
               {event.requirements.map((requirement, index) => (
                 <View key={index} style={styles.requirementItem}>
                   <Ionicons name="checkmark-circle-outline" size={16} color={colors.success} />
-                  <Text style={styles.requirementText}>{requirement}</Text>
+                  <Text style={[styles.requirementText, { color: theme.textPrimary }]}>{requirement}</Text>
                 </View>
               ))}
-            </View>
+            </AnimatedCard>
           )}
 
           {/* Bottom spacing for fixed button */}
@@ -391,12 +391,12 @@ const EventDetailsScreen = ({ route, navigation }) => {
                 { color: theme.white },
                 isRegistered && styles.unregisterButtonText,
               ]}>
-                {registering 
-                  ? 'Processing...' 
-                  : isRegistered 
-                    ? 'Unregister' 
-                    : isEventFull() 
-                      ? 'Event Full' 
+                {registering
+                  ? 'Processing...'
+                  : isRegistered
+                    ? 'Unregister'
+                    : isEventFull()
+                      ? 'Event Full'
                       : 'Register Now'
                 }
               </Text>
@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
   },
   tagsSection: {
     padding: spacing.md,
-    backgroundColor: colors.cardBackground,
+    marginHorizontal: spacing.md,
     marginBottom: spacing.sm,
   },
   tagsContainer: {
@@ -565,21 +565,19 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   tag: {
-    backgroundColor: colors.background,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
-    borderRadius: 4,
+    borderRadius: 12,
     marginRight: spacing.xs,
     marginBottom: spacing.xs,
   },
   tagText: {
     fontSize: typography.bodySmall.fontSize,
-    color: colors.primary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   requirementsSection: {
     padding: spacing.md,
-    backgroundColor: colors.cardBackground,
+    marginHorizontal: spacing.md,
     marginBottom: spacing.sm,
   },
   requirementItem: {
@@ -589,7 +587,6 @@ const styles = StyleSheet.create({
   },
   requirementText: {
     fontSize: typography.body.fontSize,
-    color: colors.textPrimary,
     marginLeft: spacing.sm,
     flex: 1,
   },
@@ -608,10 +605,18 @@ const styles = StyleSheet.create({
   },
   registerButton: {
     backgroundColor: colors.primary,
-    height: 48,
-    borderRadius: 8,
+    height: 52,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#8A2BE2',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
   },
   unregisterButton: {
     backgroundColor: colors.error,

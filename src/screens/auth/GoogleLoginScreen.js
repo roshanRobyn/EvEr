@@ -19,7 +19,7 @@ const GoogleLoginScreen = ({ navigation }) => {
     try {
       setLoading(true);
       const result = await signInWithGoogle();
-      
+
       if (result.success) {
         // Navigation will be handled by AuthContext state change
         console.log('✅ Google Sign-In successful');
@@ -52,7 +52,7 @@ const GoogleLoginScreen = ({ navigation }) => {
           <Text style={styles.signInSubtitle}>
             Use your Gmail account to access events and register
           </Text>
-          
+
           <GoogleSignInButton
             onPress={handleGoogleSignIn}
             loading={loading}

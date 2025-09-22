@@ -1,24 +1,46 @@
 // Static theme configuration - no hooks to avoid circular dependencies
 
-// Default light theme colors for components that can't use hooks
+// Two-color theme: Charcoal (#233d4d) and Pumpkin (#fe7f2d)
 export const colors = {
-  primary: '#007AFF',
-  primaryDark: '#0056CC',
-  primaryLight: '#4DA3FF',
-  success: '#34C759',
-  warning: '#FF9500',
-  error: '#FF3B30',
-  info: '#5AC8FA',
-  text: '#1C1C1E', // Alias for textPrimary
-  textPrimary: '#1C1C1E',
-  textSecondary: '#8E8E93',
-  background: '#F2F2F7',
-  cardBackground: '#FFFFFF',
-  border: '#E5E5EA',
-  overlay: 'rgba(0, 0, 0, 0.5)',
-  shadow: 'rgba(0, 0, 0, 0.1)',
-  white: '#FFFFFF',
-  black: '#000000',
+  // Primary theme colors
+  charcoal: '#233d4d',
+  pumpkin: '#fe7f2d',
+  
+  // Main color assignments
+  primary: '#fe7f2d', // Pumpkin
+  primaryDark: '#e56b1a', // Darker pumpkin
+  primaryLight: '#ff9a5a', // Lighter pumpkin
+  
+  // Background colors
+  background: '#233d4d', // Charcoal
+  cardBackground: '#2a4a5c', // Slightly lighter charcoal
+  
+  // Text colors
+  text: '#fe7f2d', // Alias for textPrimary - Pumpkin
+  textPrimary: '#fe7f2d', // Pumpkin
+  textSecondary: '#ff9a5a', // Lighter pumpkin for secondary text
+  textInverse: '#233d4d', // Charcoal text on pumpkin backgrounds
+  
+  // Interactive elements
+  buttonPrimary: '#fe7f2d', // Pumpkin background
+  buttonPrimaryText: '#233d4d', // Charcoal text
+  buttonSecondary: '#233d4d', // Charcoal background
+  buttonSecondaryText: '#fe7f2d', // Pumpkin text
+  
+  // System colors (using pumpkin variations)
+  success: '#ff9a5a',
+  warning: '#fe7f2d',
+  error: '#e56b1a',
+  info: '#ff9a5a',
+  
+  // Utility colors
+  border: 'rgba(254, 127, 45, 0.3)', // Pumpkin with opacity
+  overlay: 'rgba(35, 61, 77, 0.8)', // Charcoal overlay
+  shadow: 'rgba(35, 61, 77, 0.3)', // Charcoal shadow
+  
+  // Legacy support
+  white: '#fe7f2d', // Map to pumpkin
+  black: '#233d4d', // Map to charcoal
 };
 
 export const typography = {
@@ -141,11 +163,11 @@ export const layout = {
   sectionSpacing: spacing.lg,
 };
 
-// Component-specific styles
+// Component-specific styles with two-color theme
 export const components = {
   button: {
     primary: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.buttonPrimary, // Pumpkin
       borderRadius: borderRadius.medium,
       height: layout.buttonHeight,
       justifyContent: 'center',
@@ -158,8 +180,8 @@ export const components = {
       elevation: 8,
     },
     secondary: {
-      backgroundColor: 'rgba(255, 255, 255, 0.08)',
-      borderColor: 'rgba(138, 43, 226, 0.5)',
+      backgroundColor: colors.buttonSecondary, // Charcoal
+      borderColor: colors.border,
       borderWidth: 1,
       borderRadius: borderRadius.medium,
       height: layout.buttonHeight,
@@ -190,9 +212,11 @@ export const components = {
     },
     focused: {
       borderColor: colors.primary,
+      borderWidth: 2,
     },
     error: {
       borderColor: colors.error,
+      borderWidth: 2,
     },
   },
   
@@ -201,12 +225,16 @@ export const components = {
       backgroundColor: colors.cardBackground,
       borderRadius: borderRadius.large,
       padding: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
       ...shadows.small,
     },
     elevated: {
       backgroundColor: colors.cardBackground,
       borderRadius: borderRadius.large,
       padding: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
       ...shadows.medium,
     },
   },

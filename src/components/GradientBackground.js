@@ -1,8 +1,8 @@
-import React from 'react';
+import { memo } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../contexts/ThemeContext';
 
-const GradientBackground = ({ children, style }) => {
+const GradientBackground = memo(({ children, style }) => {
   const { theme } = useTheme();
 
   return (
@@ -15,6 +15,8 @@ const GradientBackground = ({ children, style }) => {
       {children}
     </LinearGradient>
   );
-};
+});
+
+GradientBackground.displayName = 'GradientBackground';
 
 export default GradientBackground;

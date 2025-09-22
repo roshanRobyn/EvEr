@@ -1,11 +1,9 @@
-import React from 'react';
 import {
   View,
   TouchableOpacity,
   Text,
   StyleSheet,
   Animated,
-  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../contexts/ThemeContext';
@@ -50,18 +48,16 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
       styles.tabBar,
       { 
         paddingBottom: insets.bottom + 8,
-        backgroundColor: theme.background,
+        backgroundColor: 'transparent',
       }
     ]}>
-      <View style={[styles.tabContainer, { backgroundColor: theme.cardBackgroundGlass }]}>
+      <View style={[styles.tabContainer, { 
+        backgroundColor: theme.cardBackground, // Charcoal background
+        borderWidth: 1,
+        borderColor: theme.border, // Pumpkin border
+      }]}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
-          const label = options.tabBarLabel !== undefined
-            ? options.tabBarLabel
-            : options.title !== undefined
-            ? options.title
-            : route.name;
-
           const isFocused = state.index === index;
 
           const onPress = () => {
@@ -95,28 +91,28 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
               style={styles.tabItem}
             >
               {isFocused ? (
-                // Active tab with pill background
+                // Active tab with pill background - Pumpkin background with Charcoal text
                 <Animated.View style={[
                   styles.activeTab,
-                  { backgroundColor: theme.white }
+                  { backgroundColor: theme.buttonPrimary } // Pumpkin background
                 ]}>
                   <Ionicons
                     name={getIconName(route.name, isFocused)}
                     size={20}
-                    color={theme.black}
+                    color={theme.textInverse} // Charcoal text
                     style={styles.activeIcon}
                   />
-                  <Text style={[styles.activeLabel, { color: theme.black }]}>
+                  <Text style={[styles.activeLabel, { color: theme.textInverse }]}>
                     {getTabLabel(route.name)}
                   </Text>
                 </Animated.View>
               ) : (
-                // Inactive tab with just icon
+                // Inactive tab with just icon - Pumpkin color
                 <View style={styles.inactiveTab}>
                   <Ionicons
                     name={getIconName(route.name, isFocused)}
                     size={24}
-                    color={theme.textSecondary}
+                    color={theme.textSecondary} // Lighter pumpkin
                   />
                 </View>
               )}

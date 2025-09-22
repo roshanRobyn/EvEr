@@ -11,67 +11,67 @@ export const useTheme = () => {
   return context;
 };
 
-// Light theme colors
-export const lightTheme = {
-  primary: '#007AFF',
-  primaryDark: '#0056CC',
-  primaryLight: '#4DA3FF',
-  success: '#34C759',
-  warning: '#FF9500',
-  error: '#FF3B30',
-  info: '#5AC8FA',
-  text: '#1C1C1E',
-  textPrimary: '#1C1C1E',
-  textSecondary: '#8E8E93',
-  background: '#F2F2F7',
+// Two-color theme: Charcoal (#233d4d) and Pumpkin (#fe7f2d)
+// Both light and dark modes use the same color scheme for consistency
+const twoColorTheme = {
+  // Primary colors
+  charcoal: '#233d4d',
+  pumpkin: '#fe7f2d',
+  
+  // Main theme colors
+  primary: '#fe7f2d', // Pumpkin
+  primaryDark: '#e56b1a', // Darker pumpkin
+  primaryLight: '#ff9a5a', // Lighter pumpkin
+  
+  // System colors using pumpkin variations
+  success: '#ff9a5a',
+  warning: '#fe7f2d',
+  error: '#e56b1a',
+  info: '#ff9a5a',
+  
+  // Text colors
+  text: '#fe7f2d', // Pumpkin
+  textPrimary: '#fe7f2d', // Pumpkin
+  textSecondary: '#ff9a5a', // Lighter pumpkin
+  textInverse: '#233d4d', // Charcoal for pumpkin backgrounds
+  
+  // Background colors
+  background: '#233d4d', // Charcoal
   backgroundGradient: {
-    colors: ['#E3F2FD', '#F8F9FA'],
+    colors: ['#233d4d', '#1a2f3a'], // Charcoal gradient
     start: { x: 0, y: 0 },
     end: { x: 0, y: 1 }
   },
-  cardBackground: '#FFFFFF',
-  cardBackgroundGlass: 'rgba(255, 255, 255, 0.9)',
-  border: '#E5E5EA',
-  borderGlow: '#007AFF',
-  overlay: 'rgba(0, 0, 0, 0.5)',
-  shadow: 'rgba(0, 0, 0, 0.1)',
-  white: '#FFFFFF',
-  black: '#000000',
-  purple: '#007AFF',
-  purpleLight: 'rgba(0, 122, 255, 0.1)',
-  accent: '#007AFF',
+  
+  // Card and surface colors
+  cardBackground: '#2a4a5c', // Slightly lighter charcoal
+  cardBackgroundGlass: 'rgba(42, 74, 92, 0.8)', // Semi-transparent charcoal
+  
+  // Interactive elements
+  buttonPrimary: '#fe7f2d', // Pumpkin background
+  buttonPrimaryText: '#233d4d', // Charcoal text
+  buttonSecondary: '#233d4d', // Charcoal background
+  buttonSecondaryText: '#fe7f2d', // Pumpkin text
+  
+  // Borders and effects
+  border: 'rgba(254, 127, 45, 0.3)', // Pumpkin with opacity
+  borderGlow: 'rgba(254, 127, 45, 0.6)', // Pumpkin glow
+  overlay: 'rgba(35, 61, 77, 0.8)', // Charcoal overlay
+  shadow: 'rgba(35, 61, 77, 0.3)', // Charcoal shadow
+  
+  // Legacy support
+  white: '#fe7f2d', // Map to pumpkin
+  black: '#233d4d', // Map to charcoal
+  purple: '#fe7f2d', // Map to pumpkin
+  purpleLight: 'rgba(254, 127, 45, 0.2)', // Pumpkin with opacity
+  accent: '#fe7f2d', // Pumpkin accent
 };
 
-// Dark theme colors - Enhanced with gradient and modern styling
-export const darkTheme = {
-  primary: '#0A84FF',
-  primaryDark: '#0056CC',
-  primaryLight: '#4DA3FF',
-  success: '#30D158',
-  warning: '#FF9F0A',
-  error: '#FF453A',
-  info: '#64D2FF',
-  text: '#FFFFFF',
-  textPrimary: '#FFFFFF',
-  textSecondary: '#B3B3B3',
-  background: '#000000',
-  backgroundGradient: {
-    colors: ['#2D1B69', '#000000'],
-    start: { x: 0, y: 0 },
-    end: { x: 0, y: 1 }
-  },
-  cardBackground: 'rgba(255, 255, 255, 0.05)',
-  cardBackgroundGlass: 'rgba(255, 255, 255, 0.08)',
-  border: 'rgba(138, 43, 226, 0.3)',
-  borderGlow: 'rgba(138, 43, 226, 0.5)',
-  overlay: 'rgba(0, 0, 0, 0.7)',
-  shadow: 'rgba(0, 0, 0, 0.3)',
-  white: '#FFFFFF',
-  black: '#000000',
-  purple: '#8A2BE2',
-  purpleLight: 'rgba(138, 43, 226, 0.2)',
-  accent: '#BB86FC',
-};
+// Light theme uses the same two-color scheme
+export const lightTheme = twoColorTheme;
+
+// Dark theme also uses the same two-color scheme for consistency
+export const darkTheme = twoColorTheme;
 
 export const ThemeProvider = ({ children }) => {
   const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode

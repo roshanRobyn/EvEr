@@ -1,13 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   FlatList,
-  TouchableOpacity,
   RefreshControl,
   SafeAreaView,
-  Animated
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEvents } from '../../contexts/EventsContext';
@@ -48,7 +46,7 @@ const HomeScreen = ({ navigation }) => {
       <Ionicons 
         name="calendar-outline" 
         size={64} 
-        color={isDarkMode ? theme.textSecondary : "#ccc"} 
+        color={theme.textSecondary} // Lighter pumpkin
       />
       <Text style={[styles.emptyTitle, { color: theme.textPrimary }]}>
         No Events Yet
@@ -68,7 +66,7 @@ const HomeScreen = ({ navigation }) => {
   const renderHeader = () => (
     <View style={[
       styles.header,
-      isDarkMode && { backgroundColor: theme.cardBackgroundGlass }
+      { backgroundColor: theme.cardBackgroundGlass } // Semi-transparent charcoal
     ]}>
       <View>
         <Text style={[styles.greeting, { color: theme.textPrimary }]}>
@@ -81,15 +79,15 @@ const HomeScreen = ({ navigation }) => {
       {userRole === 'club_lead' && (
         <View style={[
           styles.roleIndicator,
-          isDarkMode && { 
-            backgroundColor: 'rgba(255, 215, 0, 0.1)',
-            borderColor: '#FFD700'
+          { 
+            backgroundColor: theme.cardBackground, // Charcoal background
+            borderColor: theme.primary // Pumpkin border
           }
         ]}>
-          <Ionicons name="star" size={16} color="#FFD700" />
+          <Ionicons name="star" size={16} color={theme.primary} />
           <Text style={[
             styles.roleText, 
-            isDarkMode && { color: '#FFD700' }
+            { color: theme.primary } // Pumpkin text
           ]}>
             Club Lead
           </Text>
@@ -120,8 +118,8 @@ const HomeScreen = ({ navigation }) => {
               <RefreshControl 
                 refreshing={refreshing} 
                 onRefresh={onRefresh}
-                colors={[isDarkMode ? theme.accent : '#007AFF']}
-                tintColor={isDarkMode ? theme.accent : '#007AFF'}
+                colors={[theme.primary]} // Pumpkin color
+                tintColor={theme.primary} // Pumpkin color
               />
             }
             contentContainerStyle={events.length === 0 ? styles.emptyContentContainer : styles.contentContainer}
@@ -171,17 +169,14 @@ const styles = StyleSheet.create({
   roleIndicator: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF8DC',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#FFD700',
   },
   roleText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#B8860B',
     marginLeft: 4,
   },
   emptyContainer: {

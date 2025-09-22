@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import {
   TouchableOpacity,
   Text,
@@ -15,7 +15,7 @@ const EnhancedButton = ({
   textStyle,
   disabled = false 
 }) => {
-  const { isDarkMode } = useTheme();
+  const { theme } = useTheme();
   const scaleValue = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = () => {
@@ -36,9 +36,12 @@ const EnhancedButton = ({
     const baseStyle = [styles.button];
     
     if (variant === 'primary') {
-      baseStyle.push(isDarkMode ? styles.primaryDark : styles.primaryLight);
+      baseStyle.push([styles.primary, { backgroundColor: theme.buttonPrimary }]);
     } else if (variant === 'secondary') {
-      baseStyle.push(isDarkMode ? styles.secondaryDark : styles.secondaryLight);
+      baseStyle.push([styles.secondary, { 
+        backgroundColor: theme.buttonSecondary,
+        borderColor: theme.border 
+      }]);
     } else if (variant === 'ghost') {
       baseStyle.push(styles.ghost);
     }
@@ -54,11 +57,11 @@ const EnhancedButton = ({
     const baseStyle = [styles.buttonText];
     
     if (variant === 'primary') {
-      baseStyle.push(isDarkMode ? styles.primaryTextDark : styles.primaryTextLight);
+      baseStyle.push({ color: theme.textInverse }); // Charcoal on pumpkin
     } else if (variant === 'secondary') {
-      baseStyle.push(isDarkMode ? styles.secondaryTextDark : styles.secondaryTextLight);
+      baseStyle.push({ color: theme.textPrimary }); // Pumpkin on charcoal
     } else if (variant === 'ghost') {
-      baseStyle.push(isDarkMode ? styles.ghostTextDark : styles.ghostTextLight);
+      baseStyle.push({ color: theme.textPrimary }); // Pumpkin
     }
 
     return baseStyle;
@@ -91,32 +94,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 24,
   },
-  primaryLight: {
-    backgroundColor: '#007AFF',
-    shadowColor: '#007AFF',
+  primary: {
+    // Pumpkin background with charcoal text
+    shadowColor: '#233d4d',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 8,
   },
-  primaryDark: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: 'rgba(138, 43, 226, 0.5)',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  secondaryLight: {
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderColor: '#007AFF',
-  },
-  secondaryDark: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+  secondary: {
+    // Charcoal background with pumpkin text and border
     borderWidth: 1,
-    borderColor: 'rgba(138, 43, 226, 0.5)',
-    shadowColor: 'rgba(138, 43, 226, 0.3)',
+    shadowColor: '#fe7f2d',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -131,24 +120,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: '600',
-  },
-  primaryTextLight: {
-    color: '#FFFFFF',
-  },
-  primaryTextDark: {
-    color: '#000000',
-  },
-  secondaryTextLight: {
-    color: '#007AFF',
-  },
-  secondaryTextDark: {
-    color: '#FFFFFF',
-  },
-  ghostTextLight: {
-    color: '#007AFF',
-  },
-  ghostTextDark: {
-    color: '#FFFFFF',
   },
 });
 
